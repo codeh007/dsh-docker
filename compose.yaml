@@ -1,0 +1,16 @@
+services:
+  dsh:
+    build: .
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "127.0.0.1:${DSH_PORT:-3081}:3080"
+    command: [--public-url, "http://127.0.0.1:${DSH_PORT:-3081}/"]
+    volumes:
+      - state:/home/node/.dsh
+      - workspace:/workspace
+
+volumes:
+  state:
+  workspace:
